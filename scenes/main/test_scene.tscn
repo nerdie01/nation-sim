@@ -1,0 +1,57 @@
+[gd_scene load_steps=4 format=3 uid="uid://bug8ff0kvisbw"]
+
+[ext_resource type="Script" uid="uid://qnwj7beoddm5" path="res://assets/plotting/line_plot.gd" id="1_8dtwd"]
+[ext_resource type="Script" uid="uid://cp0ri1dlbc21q" path="res://assets/plotting/plot_setter.gd" id="2_8dtwd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bsqvk"]
+font_size = 100
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Hello"
+label_settings = SubResource("LabelSettings_bsqvk")
+
+[node name="Plot" type="Control" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(500, 250)
+script = ExtResource("1_8dtwd")
+bg_color = Color(0, 0, 0, 1)
+axis_color = Color(1, 1, 1, 1)
+x_values = PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+y_bounds = Vector2(-1, 1)
+
+[node name="PlotSetter" type="Node" parent="Control/Plot" node_paths=PackedStringArray("plot")]
+script = ExtResource("2_8dtwd")
+plot = NodePath("..")
